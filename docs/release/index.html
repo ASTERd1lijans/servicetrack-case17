@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СервисТрек — Артефакты и демо</title>
+<style>body{max-width:920px;margin:3rem auto;padding:0 5%;font:17px/1.5 system-ui,sans-serif;color:#182738}a{color:#165b8c}h2{margin-top:1.6em}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bdc9d2;text-align:left;padding:.45em}th{background:#edf3f7}img{width:100%;height:auto}figure{margin:2em 0;break-inside:avoid}figcaption{font-weight:bold}nav{line-height:2}nav a{margin-right:1em}.scroll{overflow:auto}</style></head>
+<body><main><p>Кейс № 17 · СервисТрек</p><h1>Артефакты и демо</h1>
+<p>Система учёта сервиса и гарантий помогает отследить путь устройства от приёма до выдачи и определить, на какой стадии возникла задержка.</p>
+<nav><a href="ТЗ.pdf">Техническое задание</a><a href="../05-analytical-note.pdf">Аналитическая записка</a><a href="../01-charter.md">Карточка проекта</a><a href="../02-requirements.md">Требования</a><a href="../03-architecture.md">Архитектура</a><a href="../04-progress.md">Журнал прогресса</a><a href="../../TEAM.md">Команда</a></nav>
+<h2>Пример расчёта срока ремонта</h2>
+<p>Оба устройства приняты 1 декабря 2026 года в 10:00. Срок ремонта заканчивается в момент готовности устройства. Дата выдачи на расчёт не влияет.</p>
+<div class="scroll"><table><thead><tr><th>Ремонт</th><th>Готовность</th><th>Прошло</th><th>Норматив</th><th>Просрочка</th></tr></thead><tbody>
+<tr><td>Гарантийный</td><td>04.12 в 10:00</td><td>72 ч</td><td>72 ч</td><td>Нет</td></tr>
+<tr><td>Платный</td><td>06.12 в 11:00</td><td>121 ч</td><td>120 ч</td><td>1 ч</td></tr></tbody></table></div>
+<p>В этом примере медиана равна 96,5 часа. Норматив превышен по одному обращению из двух (50 %). Данные условные.</p>
+<h2>Процесс, архитектура и данные</h2>
+<nav><a href="../images/ServiceTrack.drawio">Исходники схем draw.io</a><a href="../images/repair.bpmn">Модель BPMN 2.0</a></nav><figure><figcaption>1. Процесс обслуживания</figcaption><img src="../images/repair.png" alt="Процесс обслуживания"></figure><figure><figcaption>2. Контекст системы</figcaption><img src="../images/c4_context.png" alt="Контекст системы"></figure><figure><figcaption>3. Контейнеры</figcaption><img src="../images/c4_container.png" alt="Контейнеры"></figure><figure><figcaption>4. Компоненты загрузчика</figcaption><img src="../images/c4_component.png" alt="Компоненты загрузчика"></figure><figure><figcaption>5. Схема базы данных</figcaption><img src="../images/erd.png" alt="Схема базы данных"></figure></main></body></html>

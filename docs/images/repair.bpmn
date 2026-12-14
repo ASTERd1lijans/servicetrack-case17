@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="ServiceTrack" targetNamespace="urn:servicetrack:case17">
+  <bpmn:process id="Repair" name="Обращение в сервисный центр" isExecutable="false">
+    <bpmn:startEvent id="N0" name="Обращение">
+      <bpmn:outgoing>F0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="N1" name="Проверить SN и дату гарантии">
+      <bpmn:incoming>F0</bpmn:incoming>
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="N2" name="SN найден?">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="N3" name="Завершить приём">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="N4" name="Провести диагностику">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="N5" name="Выполнить ремонт">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="N6" name="Подтвердить готовность">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="N7" name="Выдать устройство">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="N8" name="Заказ закрыт">
+      <bpmn:incoming>F7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="N9" name="Уточнить SN">
+      <bpmn:incoming>F8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F0" sourceRef="N0" targetRef="N1" name=""/>
+    <bpmn:sequenceFlow id="F1" sourceRef="N1" targetRef="N2" name=""/>
+    <bpmn:sequenceFlow id="F2" sourceRef="N2" targetRef="N3" name="Да"/>
+    <bpmn:sequenceFlow id="F3" sourceRef="N3" targetRef="N4" name=""/>
+    <bpmn:sequenceFlow id="F4" sourceRef="N4" targetRef="N5" name=""/>
+    <bpmn:sequenceFlow id="F5" sourceRef="N5" targetRef="N6" name=""/>
+    <bpmn:sequenceFlow id="F6" sourceRef="N6" targetRef="N7" name=""/>
+    <bpmn:sequenceFlow id="F7" sourceRef="N7" targetRef="N8" name=""/>
+    <bpmn:sequenceFlow id="F8" sourceRef="N2" targetRef="N9" name="Нет"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Repair">
+      <bpmndi:BPMNShape id="S0" bpmnElement="N0">
+        <dc:Bounds x="30.0" y="84.0" width="40" height="40"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S1" bpmnElement="N1">
+        <dc:Bounds x="114.5" y="55.0" width="205" height="98"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S2" bpmnElement="N2">
+        <dc:Bounds x="386.0" y="73.0" width="62" height="62"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S3" bpmnElement="N3">
+        <dc:Bounds x="509.5" y="55.0" width="177" height="98"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S4" bpmnElement="N4">
+        <dc:Bounds x="743.0" y="55.0" width="188" height="98"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S5" bpmnElement="N5">
+        <dc:Bounds x="743.0" y="268.0" width="188" height="98"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S6" bpmnElement="N6">
+        <dc:Bounds x="509.5" y="268.0" width="177" height="98"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S7" bpmnElement="N7">
+        <dc:Bounds x="252.5" y="268.0" width="195" height="98"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S8" bpmnElement="N8">
+        <dc:Bounds x="107.0" y="297.0" width="40" height="40"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S9" bpmnElement="N9">
+        <dc:Bounds x="399.0" y="190.0" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="E0" bpmnElement="F0">
+        <di:waypoint x="70" y="104"/>
+        <di:waypoint x="114" y="104"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E1" bpmnElement="F1">
+        <di:waypoint x="320" y="104"/>
+        <di:waypoint x="386" y="104"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E2" bpmnElement="F2">
+        <di:waypoint x="448" y="104"/>
+        <di:waypoint x="509" y="104"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E3" bpmnElement="F3">
+        <di:waypoint x="687" y="104"/>
+        <di:waypoint x="743" y="104"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E4" bpmnElement="F4">
+        <di:waypoint x="837" y="153"/>
+        <di:waypoint x="837" y="268"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E5" bpmnElement="F5">
+        <di:waypoint x="743" y="317"/>
+        <di:waypoint x="687" y="317"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E6" bpmnElement="F6">
+        <di:waypoint x="509" y="317"/>
+        <di:waypoint x="448" y="317"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E7" bpmnElement="F7">
+        <di:waypoint x="252" y="317"/>
+        <di:waypoint x="147" y="317"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E8" bpmnElement="F8">
+        <di:waypoint x="417" y="135"/>
+        <di:waypoint x="417" y="190"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
